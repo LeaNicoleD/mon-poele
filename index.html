@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ECF0F8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mon poêle">
+<title>Mon poêle</title>
+<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-192.png">
+<link rel="manifest" href="manifest.json" id="m">
+<style>
+html,body{margin:0;height:100%;background:#ECF0F8;color:#14213D;font-family:system-ui,sans-serif}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+p{padding:30vh 28px 0;font-size:22px;line-height:1.4;text-align:center;margin:0}
+</style></head><body>
+<p id="t">Un instant…</p>
+<script>
+(function(){
+  // Sur iPhone l'icone garde l'adresse complete : on enleve la fiche Android
+  if(/iPhone|iPad|iPod/.test(navigator.userAgent))document.getElementById('m').remove();
+  function ok(c){return /^AKfy[\w-]{40,120}$/.test(c||'')}
+  var cle=location.hash.slice(1);
+  try{if(ok(cle))localStorage.setItem('poele',cle);else cle=localStorage.getItem('poele')}catch(e){}
+  var t=document.getElementById('t');
+  if(!ok(cle)){t.textContent="Ouvre d'abord le lien reçu par message.";return}
+  var f=document.createElement('iframe');
+  f.title='Mon poêle';f.src='https://script.google.com/macros/s/'+cle+'/exec';
+  document.body.appendChild(f);
+  addEventListener('hashchange',function(){location.reload()});
+})();
+</script></body></html>
